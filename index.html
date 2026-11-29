@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>DrumPath — impara la batteria groove per groove</title>
+<meta name="description" content="Tutorial interattivi di batteria: kit animato, notazione che scorre, lezioni a passi, modalità Prova tu con punteggio ed editor di groove. Gratis e offline.">
+<meta name="theme-color" content="#0d0d12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="icon-btn" id="btnLibrary" aria-label="Libreria groove">☰</button>
+    <div class="brand"><span class="logo">DRUM<b>PATH</b></span></div>
+    <button class="icon-btn" id="btnEditor" aria-label="Editor groove">✎</button>
+    <button class="icon-btn" id="btnSettings" aria-label="Impostazioni">⚙</button>
+  </header>
+
+  <section class="stage">
+    <div class="stage-head">
+      <div>
+        <div class="badge" id="stepBadge">GROOVE</div>
+        <div class="subtitle" id="grooveTitle">—</div>
+      </div>
+      <div class="countin" id="countIn"></div>
+    </div>
+    <svg id="kit" viewBox="0 0 400 330" aria-label="Batteria"></svg>
+    <div class="stage-foot">
+      <span class="bpm-read"><b id="bpmRead">100</b> BPM</span>
+      <span class="judge" id="judge"></span>
+      <span class="hands"><i id="handL">L</i><i id="handR">R</i></span>
+    </div>
+  </section>
+
+  <section class="notation">
+    <canvas id="lanes"></canvas>
+  </section>
+
+  <div class="score" id="score" hidden>
+      <span>Precisione <b id="acc">–</b></span>
+      <span>Combo <b id="combo">0</b></span>
+      <span>Record <b id="best">–</b></span>
+    </div>
+  <section class="pads" id="pads" hidden></section>
+
+  <p class="tip" id="tip"></p>
+
+  <nav class="steps" id="steps"></nav>
+
+  <section class="modes">
+    <div class="seg" role="tablist">
+      <button id="modeWatch" class="on">👀 Guarda</button>
+      <button id="modeTry">🥁 Prova tu</button>
+    </div>
+  </section>
+
+  <footer class="transport">
+    <button class="tbtn" id="bpmDown" aria-label="BPM meno">−</button>
+    <input type="range" id="bpm" min="40" max="220" value="100" aria-label="BPM">
+    <button class="tbtn" id="bpmUp" aria-label="BPM più">+</button>
+    <button class="play" id="play" aria-label="Play">▶</button>
+    <button class="tbtn small" id="tapTempo" title="Tap tempo">TAP</button>
+    <button class="tbtn small toggle on" id="tglMetro" title="Metronomo">MET</button>
+    <button class="tbtn small toggle on" id="tglCount" title="Conto iniziale">1234</button>
+    <button class="tbtn small toggle" id="tglRamp" title="Accelera di 2 BPM a ogni giro pulito">↗︎</button>
+  </footer>
+</div>
+
+<!-- Libreria -->
+<dialog id="dlgLibrary" class="sheet">
+  <h2>Libreria groove</h2>
+  <div class="lib" id="libList"></div>
+  <div class="row"><button id="btnImport" class="ghost">Importa JSON</button><input type="file" id="fileImport" accept="application/json" hidden><button class="ghost" data-close>Chiudi</button></div>
+</dialog>
+
+<!-- Editor -->
+<dialog id="dlgEditor" class="sheet wide">
+  <h2>Editor groove</h2>
+  <div class="row wrap">
+    <label>Nome <input id="edName" maxlength="40"></label>
+    <label>BPM <input id="edBpm" type="number" min="40" max="220"></label>
+    <label>Battute <select id="edBars"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  </div>
+  <p class="hint">Tocca una casella: colpo → accento → ghost note → vuoto. Le righe sono sedicesimi, 4 per movimento.</p>
+  <div class="grid-wrap"><div id="edGrid" class="grid"></div></div>
+  <div class="row wrap">
+    <button id="edPreview" class="ghost">▶ Ascolta</button>
+    <button id="edClear" class="ghost">Svuota</button>
+    <button id="edExport" class="ghost">Esporta JSON</button>
+    <button id="edShare" class="ghost">Copia link</button>
+    <button id="edSave">Salva e usa</button>
+    <button class="ghost" data-close>Chiudi</button>
+  </div>
+</dialog>
+
+<!-- Impostazioni -->
+<dialog id="dlgSettings" class="sheet">
+  <h2>Impostazioni</h2>
+  <label class="block">Volume <input type="range" id="setVol" min="0" max="1" step="0.01"></label>
+  <label class="block">Volume metronomo <input type="range" id="setMetroVol" min="0" max="1" step="0.01"></label>
+  <label class="block">Compensazione latenza (ms) <input type="range" id="setLatency" min="-150" max="250" step="5"> <b id="latRead"></b></label>
+  <label class="block">Velocità scorrimento <input type="range" id="setZoom" min="16" max="60" step="1"></label>
+  <label class="check"><input type="checkbox" id="setLeft"> Batterista mancino (specchia il kit)</label>
+  <label class="check"><input type="checkbox" id="setBacking" checked> In “Prova tu” suona il resto del groove come base</label>
+  <h3>Tasti</h3>
+  <p class="hint" id="keyHelp"></p>
+  <div class="row"><button class="ghost" data-close>Chiudi</button></div>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="grooves.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
