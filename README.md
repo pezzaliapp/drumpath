@@ -2,7 +2,22 @@
 
 **Impara la batteria groove per groove.** Web app gratuita, senza account, senza pubblicità, funziona anche offline.
 
-👉 **Provala:** https://pezzaliapp.github.io/drumpath/
+👉 **Provala:** https://www.alessandropezzali.it/drumpath/
+
+👉 **Groove completo subito:** https://www.alessandropezzali.it/drumpath/?step=completo
+
+## Link diretti
+
+Aggiungi parametri all'indirizzo per aprire l'app già pronta:
+
+| Parametro | Valori | Esempio |
+|---|---|---|
+| `groove` | `pop80`, `rock`, `disco`, `funk`, `halftime`, `boombap`, `onedrop`, `bossa`, `rockfill`, `shuffle` | `?groove=funk` |
+| `step` | `completo`, `base`, `piatti`, `tom` oppure il numero del passo | `?step=completo` |
+| `mode` | `prova` (modalità Prova tu) | `?mode=prova` |
+| `bpm` | 40–220 | `?bpm=80` |
+
+Esempio: `?groove=funk&step=completo&bpm=80`
 
 ## Cosa fa
 

@@ -834,7 +834,22 @@ if (m) {
     history.replaceState(null, '', location.pathname); setTimeout(() => toast(`Groove ricevuto: ${g.name}`), 300);
   } catch {}
 }
+// parametri nel link: ?groove=funk&step=all&mode=try&bpm=90
+const qp = new URLSearchParams(location.search);
+const qg = qp.get('groove') && allGrooves().find((g) => g.id === qp.get('groove'));
+if (qg) initial = qg;
 loadGroove(initial);
+const qs = (qp.get('step') || qp.get('passo') || '').toLowerCase();
+if (qs) {
+  const alias = { completo: 'all', tutto: 'all', full: 'all', piatti: 'cym', base: 'base', tom: 'toms' };
+  const key = alias[qs] || qs;
+  let i = S.steps.findIndex((s) => s.key === key);
+  if (i < 0 && /^\d+$/.test(qs)) i = Math.min(S.steps.length, +qs) - 1;
+  if (i >= 0) selectStep(i);
+}
+const qm = (qp.get('mode') || '').toLowerCase();
+if (qm === 'try' || qm === 'prova') setMode('try');
+if (+qp.get('bpm')) setBpm(+qp.get('bpm'));
 requestAnimationFrame(frame);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
